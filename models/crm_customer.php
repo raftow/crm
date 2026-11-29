@@ -177,26 +177,23 @@ class CrmCustomer extends CrmObject implements AfwFrontEndUser
         {
                 if (!$mobile) throw new AfwRuntimeException("loadByMobileAndBirthDate : mobile is mandatory field");
                 if (!$birth_date) throw new AfwRuntimeException("loadByMobileAndBirthDate : birth_date is mandatory field");
-                if ($create_obj_if_not_found) {
-                        if (!$idn) throw new AfwRuntimeException("loadByMobileAndBirthDate : idn is mandatory field if create object if not found option is enabled");
-                }
 
-                if (!$idn_type_id) {
-                        $idn_type_id = self::idn_to_idn_type($idn);
-                }
 
                 $obj = new CrmCustomer();
                 $obj->select("mobile", $mobile);
                 $obj->select("birth_date", $birth_date);
 
                 if ($obj->load()) {
-                        if ($create_obj_if_not_found) {
-                                $obj->set("idn_type_id", $idn_type_id);
-                                $obj->set("idn", $idn);
-                                $obj->activate();
-                        }
+                        $obj->activate();
                         return $obj;
                 } elseif ($create_obj_if_not_found) {
+
+                        if (!$idn) {
+                                $idn = CrmCustomer::suggestCustomerIdn($birth_date);
+                                $idn_type_id = 5;
+                        } else {
+                                if (!$idn_type_id) list($idn_correct, $idn_type_id) = AfwFormatHelper::getIdnTypeId($idn, $authorize_other_sa_idns = true);
+                        }
                         $obj->set("idn_type_id", $idn_type_id);
                         $obj->set("idn", $idn);
                         $obj->set("mobile", $mobile);
@@ -440,7 +437,7 @@ class CrmCustomer extends CrmObject implements AfwFrontEndUser
 
                 $return = trim(implode(" ", $data));  // $this->getId().":".
                 if (!$return) $return = "عميل جديد";
-                else $return .= " (" . $this->showAttribute("customer_type_id", null, true, $lang) . ")";
+
 
                 return $return;
         }
@@ -454,6 +451,7 @@ class CrmCustomer extends CrmObject implements AfwFrontEndUser
         public function getDisplay($lang = "ar")
         {
                 $displ = $this->getShortDisplay($lang);
+                $displ .= " (" . $this->showAttribute("customer_type_id", null, true, $lang) . ")";
                 $idn = $this->getVal("idn");
                 // if($idn) $displ .= " - رقم الهوية أو الإقامة  : ".$idn;
                 if ($idn) $displ .= " - " . $idn;
@@ -628,7 +626,7 @@ class CrmCustomer extends CrmObject implements AfwFrontEndUser
                 return false;
         }
 
-        public function calcFull_name()
+        public function calcFull_name($what = 'value')
         {
                 $fn = "";
                 $fn = trim($fn . " " . $this->valFirst_name_ar());
@@ -638,7 +636,7 @@ class CrmCustomer extends CrmObject implements AfwFrontEndUser
                 return $fn;
         }
 
-        public function calcFull_name_en()
+        public function calcFull_name_en($what = 'value')
         {
                 $fn = "";
                 $fn = trim($fn . " " . $this->valFirst_name_en());

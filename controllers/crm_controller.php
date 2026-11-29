@@ -44,13 +44,13 @@ class CrmController extends AfwController
         public function prepareMenuTokens($lang, $role, $selected_menu, $options)
         {
 
-                $login_template = AfwSession::config("customer-login-template", "right-left");
+                $login_template = AfwSession::config("customer-login-template", "login");
                 $xmodule = AfwSession::currentCompanyOrDepartmentCode();
                 $module = UfwUrlManager::currentURIModule();
                 $company = AfwSession::currentCompany();
                 $login_out_css = "sign-in";
                 $login_out_cl = "login $login_template";
-                $login_page = "login-$login_template.php";
+                $login_page = "$login_template.php";
 
                 $login_title = AfwLanguageHelper::translateKeyword("LOGIN", $lang);
                 $logout_title = AfwLanguageHelper::translateKeyword("LOGOUT", $lang);
