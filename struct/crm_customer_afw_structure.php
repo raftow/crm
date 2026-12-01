@@ -108,7 +108,7 @@ class CrmCrmCustomerAfwStructure
 			'QEDIT' => true,
 			'SIZE' => 16,
 			'MIN-SIZE' => 5,
-			'FORMAT' => 'SA-IDN',
+			'FORMAT' => 'SA-IDN(idn_type_id)',
 			'MANDATORY' => true,
 			'UTF8' => false,
 			'TYPE' => 'TEXT',
