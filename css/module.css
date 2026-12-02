@@ -1,3 +1,94 @@
+:root {
+  /* ===== Colors ===== */
+  --primary-color: #0E4BF1;
+  --hover-primary-color: #0b37b1;
+  --btn-primary-color: #1e9fcc;
+  --hover-primary-color: #0c6b8d;
+
+
+  --secondary-color: #5478af;
+  --hover-secondary-color: #2c5188;
+  --third-color: #5478af;
+  --hover-third-color: #5478af;
+
+  --big-panel-color: #e4f4fc;
+  --panel-color: #f6fafc;
+  --modal-color: #9bddf7e0;
+  --section-title: #e6edf0;
+  --text-color: #000;
+  --black-light-color: #707070;
+  --popup-color: #c5e5f075;
+
+  --border-color: #e6e5e5;
+  --thick-border-top: #0e76a9;
+  --toggle-color: #DDD;
+  --box1-color: #4DA3FF;
+  --box2-color: #FFE6AC;
+  --box3-color: #E7D1FC;
+  --title-icon-color: #fff;
+
+  --placeholder-color: #7e7e7e;
+
+  /* ====== Transition ====== */
+  --tran-05: all 0.5s ease;
+  --tran-03: all 0.3s ease;
+  --tran-03: all 0.2s ease;
+}
+
+input::-webkit-input-placeholder {
+  /* WebKit, Blink, Edge */
+  color: var(--placeholder-color);
+}
+
+input:-moz-placeholder {
+  /* Mozilla Firefox 4 to 18 */
+  color: var(--placeholder-color);
+  opacity: 1;
+}
+
+input::-moz-placeholder {
+  /* Mozilla Firefox 19+ */
+  color: var(--placeholder-color);
+  opacity: 1;
+}
+
+input:-ms-input-placeholder {
+  /* Internet Explorer 10-11 */
+  color: var(--placeholder-color);
+}
+
+input::-ms-input-placeholder {
+  /* Microsoft Edge */
+  color: var(--placeholder-color);
+}
+
+input::placeholder {
+  /* Most modern browsers support this now. */
+  color: var(--placeholder-color);
+}
+
+.form-control::-webkit-input-placeholder {
+  color: var(--placeholder-color);
+  opacity: 1;
+}
+
+.form-control::-moz-placeholder {
+  color: var(--placeholder-color);
+  opacity: 1;
+}
+
+.form-control:-ms-input-placeholder {
+  color: var(--placeholder-color);
+  opacity: 1;
+}
+
+.form-control::placeholder {
+  color: var(--placeholder-color);
+  opacity: 1;
+}
+
+
+
 img.hlc {
   margin-top: 20px;
   height: 140px;
@@ -44,7 +135,7 @@ div.home_banner>.modal-dialog.popup-login-customer {
 }
 
 .popup-login-customer>.modal-content>.modal-header {
-  background-color: #b2cfdd !important;
+  background-color: var(--modal-color) !important;
   padding: 0 !important;
 }
 
@@ -60,7 +151,7 @@ div.modal-dialog>.modal-content {
 }
 
 div.modal-dialog.verify>.modal-content {
-  background-color: #9bddf7e0 !important;
+  background-color: var(--modal-color) !important;
 
   width: 80%;
   margin-right: 10%;
@@ -68,7 +159,7 @@ div.modal-dialog.verify>.modal-content {
   margin-top: 25px;
   padding-bottom: 0px !important;
   border-radius: 0;
-  border-top: 4px solid #0f4f6d !important;
+  border-top: 4px solid var(--thick-border-top) !important;
 }
 
 div.modal-dialog>.modal-content.otp-popup {
@@ -76,11 +167,11 @@ div.modal-dialog>.modal-content.otp-popup {
   margin-right: calc(50% - 250px);
   display: block;
   float: right;
-  background-color: #c5e5f075 !important;
+  background-color: var(--popup-color) !important;
   padding: 2px 20px;
   margin-top: 20px;
   border-radius: 0;
-  border-top: 6px solid #0e76a9 !important;
+  border-top: 6px solid var(--thick-border-top) !important;
 }
 
 h1.modal-title {
@@ -396,7 +487,7 @@ div.modal-dialog {
 }
 
 .modal-dialog.popup-login-customer {
-  background: #c2ecff;
+  background: var(--panel-color);
   padding-left: 0px !important;
   padding-right: 0px !important;
   padding-bottom: 30px;
@@ -460,21 +551,7 @@ div.modal-dialog {
   margin: 0px !important;
 }
 
-.modal-dialog.popup-company.banner1 {
-  background-image: url(../pic/home-welcome-banner-1.jpg);
-}
 
-.modal-dialog.popup-company.banner2 {
-  background-image: url(../pic/home-welcome-banner-2.jpg);
-}
-
-.modal-dialog.popup-company.banner3 {
-  background-image: url(../pic/home-welcome-banner-3.jpg);
-}
-
-.modal-dialog.popup-company.banner4 {
-  background-image: url(../pic/home-welcome-banner-4.jpg);
-}
 
 @media (min-width: 840px) {
   .modal-dialog.popup-register {
@@ -707,11 +784,11 @@ h2.title_register {
 div.btnbtsp.btn-success.btnregister {
   font-family: menu;
   margin-top: 9px;
-  font-size: 80%;
   font-weight: normal;
-  background-color: #5478af;
+  background-color: var(--secondary-color) !important;
+
   color: white;
-  border-color: #5478af;
+  border-color: var(--secondary-color) !important;
   border-width: 1px;
   /* width: 60%; */
   /* margin-right: 20%; */
@@ -726,12 +803,18 @@ div.btnbtsp.btn-success.btnregister {
   padding-top: 11px;
 }
 
+div.btnbtsp.btn-success.btnregister:hover {
+  background-color: var(--hover-secondary-color) !important;
+  border-color: var(--hover-secondary-color) !important;
+}
+
+
 .q_new_customer {
   border-radius: 0px;
   padding: 16px 0px 0px 0px;
   border: none;
   background-color: transparent !important;
-  border-top: 1px solid #5478af85;
+  border-top: 1px solid var(--secondary-color);
   width: 100%;
   margin-top: 40px;
 }
@@ -742,10 +825,10 @@ div.btnbtsp.btn-success.btnregister {
   display: block;
   width: 10%;
   margin-right: 45%;
-  background-color: #c2ecff;
+  background-color: var(--panel-color);
   text-align: center;
   font-size: 22px !important;
-  color: #205b84;
+  color: var(--secondary-color);
   margin-bottom: 20px;
 }
 
@@ -1459,8 +1542,8 @@ div.row.odd.crm_data.crm_response.type1>div.hzm_small_calendar>label {
 
 .btn-primary {
   color: #fff;
-  background-color: #26b8ac;
-  border-color: #26b8ac !important;
+  background-color: var(--btn-primary-color);
+  border-color: var(--btn-primary-color) !important;
 }
 
 input.btnbtsp.btn-primary.btnregister {
@@ -1817,7 +1900,7 @@ a.btnbtsp.btn_link {
   padding: 11px 0px;
   border: none;
   border-radius: 0;
-  background-color: #2168ffe8 !important;
+  background-color: var(--primary-color) !important;
   width: 80%;
   /* margin-left: 0; */
   /* margin-right: 0; */
@@ -1825,7 +1908,7 @@ a.btnbtsp.btn_link {
 }
 
 a.btnbtsp.btn_link:hover {
-  background-color: #10324aa3 !important;
+  background-color: var(--hover-primary-color) !important;
   color: white;
   font-weight: normal;
 }
@@ -3142,10 +3225,10 @@ label.light_label {
   display: block;
   width: 50%;
   margin-left: 25%;
-  background-color: #c2ecff;
+  background-color: var(--panel-color);
   text-align: center;
   font-size: 20px !important;
-  color: #205b84;
+  color: var(--secondary-color);
   margin-bottom: 20px;
 }
 
@@ -3174,7 +3257,7 @@ h2.title_login {
   margin-bottom: 0;
   text-align: center;
   color: black !important;
-  background-color: #ade4fd;
+  background-color: var(--section-title);
   padding: 6px;
 }
 
@@ -3183,7 +3266,7 @@ h2.title_login {
   margin-bottom: 0;
   text-align: center;
   color: black !important;
-  background-color: #ade4fd;
+  background-color: var(--section-title);
   padding: 6px;
 }
 
