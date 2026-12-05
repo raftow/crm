@@ -69,6 +69,7 @@ require_once("$file_dir_name/../config/global_config.php");
 $login_button_title = "دخول الموظف";
 $customer_login_welcome = "دخول العميل";
 $login_page = "login.php";
+$css_module = "crm";
 if (!$front_header_page) $front_header_page = "lib/hzm/oldweb/hzm_header.php";
 
 if (AfwSession::customerIsConnected()) {

@@ -86,11 +86,13 @@ class CrmController extends AfwController
                         $welcome_user = "<span> $welcome </span><br>$user_full<p>$user_type_name</p>";
                         $user_picture = $customerMe->getCustomerPicture();
                         $user_account_page = "customer_account.php";
+                        $user_account_page_title = "حساب العميل";
                         $ord = $customerMe->id % 5;
                         $user_bg_class = "ubg" . $ord;
                 } else {
-                        $user_picture = '<i class="hzm-container-center hzm-vertical-align-middle hzm-icon-std hzm-user-account fa-user"></i></a>';
+                        $user_picture = '<i class="hzm-container-center hzm-vertical-align-middle hzm-icon-std hzm-user-account fa-login"></i></a>';
                         $user_account_page = "customer_login.php";
+                        $user_account_page_title = "تسجيل الدخول للعميل";
                         $user_bg_class = "ubg0";
                 }
 
@@ -131,6 +133,7 @@ class CrmController extends AfwController
                 $data_tokens["user_picture"] = $user_picture;
                 $data_tokens["user_bg_class"] = $user_bg_class;
                 $data_tokens["user_account_page"] = $user_account_page;
+                $data_tokens["user_account_page_title"] = $user_account_page_title;
                 $data_tokens["search_here"] = AfwLanguageHelper::translateKeyword("Search here", $lang);;
 
 
