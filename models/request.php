@@ -5101,6 +5101,10 @@ class Request extends CrmObject
 
         if(($lang=="ar") and ($attribute != "request_type_id") and (AfwStringHelper::stringEndsWith($return, "الطلب"))) {
             $request_type_decoded = $this->decode("request_type_id","",false,$lang);
+            $request_type_decoded_arr = explode(" ", $request_type_decoded);
+            if(count($request_type_decoded_arr)>1) {
+                $request_type_decoded = $request_type_decoded_arr[0];
+            }
             if($request_type_decoded) {
                 $request_type_decoded =  "الــ" . $request_type_decoded;
                 $return = str_replace("الطلب", $request_type_decoded, $return);
