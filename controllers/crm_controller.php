@@ -45,7 +45,7 @@ class CrmController extends AfwController
         {
 
                 $login_template = AfwSession::config("customer-login-template", "login");
-                $xmodule = AfwSession::currentCompanyOrDepartmentCode();
+                list($current_branch, $current_branch_explanation) = AfwSession::currentBranchCode();
                 $module = UfwUrlManager::currentURIModule();
                 $company = AfwSession::currentCompany();
                 $login_out_css = "sign-in";
@@ -140,13 +140,14 @@ class CrmController extends AfwController
                 $data_tokens["run_mode"] = $run_mode;
                 $data_tokens["welcome_div"] = $welcome_div;
                 if (!$options["img-path"]) $options["img-path"] = "pic/";
-                if (!$options["img-company-path"]) $options["img-company-path"] = "../client-$company/pic";
+                if (!$options["img-company-path"]) $options["img-company-path"] = "../client-$company/logos";
                 $data_tokens["img-path"] = $options["img-path"];
                 $data_tokens["img-company-path"] = $options["img-company-path"];
                 $data_tokens["img_company_path"] = $options["img-company-path"];
 
-                if ($xmodule) $data_tokens["xmodule"] = "-" . $xmodule;
-                else $data_tokens["xmodule"] = "";
+                if ($current_branch) $data_tokens["current_branch"] = "-" . $current_branch;
+                else $data_tokens["current_branch"] = "";
+                $data_tokens["current_branch_explanation"] = $current_branch_explanation;
 
                 $data_tokens["calendar_class"] = "calendar_bloc_g";
                 $data_tokens["display_date_year"] = $display_date_year;

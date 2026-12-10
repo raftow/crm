@@ -23,7 +23,7 @@ ALTER TABLE `crm_customer` CHANGE `ref_num` `ref_num` VARCHAR(32) CHARACTER SET 
 include_once("$file_dir_name/../../lib/afw/interfaces/afw_front_end_user.php");
 class CrmCustomer extends CrmObject implements AfwFrontEndUser
 {
-
+        public static $MAIN_COMPANY_ID = 1;
         public static $MY_ATABLE_ID = 3610;
 
         public static $MAX_ACTIVE_CUSTOMER_PERIOD = 354; // nb of days in hijri year
@@ -938,7 +938,12 @@ class CrmCustomer extends CrmObject implements AfwFrontEndUser
                 if (!$en_name) $en_name = AfwStringHelper::arabic_to_latin_chars($this->calcFull_name());
                 if (!$en_name) $en_name = "NC";
                 $initials = AfwStringHelper::initialsOfName($en_name);
-                $html = "<div class='user-account'>$initials</div>";
+                if ($this->getVal("customer_orgunit_id") and ($this->getVal("customer_orgunit_id") != self::$MAIN_COMPANY_ID)) {
+                        $internal = "external";
+                } else {
+                        $internal = "internal";
+                }
+                $html = "<div class='user-account $internal'>$initials</div>";
                 return $html;
         }
 

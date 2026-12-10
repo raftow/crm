@@ -3,20 +3,20 @@ $config_arr = array(
         'application_id' => 1073,
         'crm_application_id' => 1073,
         'application_code' => 'crm',
-		'main_module' => 'crm',
+        'main_module' => 'crm',
 
         // roClassName => Booking,
 
-        'x_module_means_company'=>false,
+        'take_branch_name_from_server_name' => false,
 
 
         'crm_responder' => "مكتب خدمة العملاء",
         //'crm_responder' => "اللجنة التنظيمية",
-        
+
         'application_name' => ['ar' => "مركز خدمة العملاء", 'en' => "Customer  Service Center",],
         'crm-application-name' => ['ar' => "تواصل معنا", 'en' => "Contact us",],
-                 
-        
+
+
 
         // ,
 
@@ -25,24 +25,25 @@ $config_arr = array(
         'enable_language_switch' => false,
         //  classes params
         /*TravelTemplate_showId =>true, */
-        
-        'default_controller_name' => "crm",                                  
+
+        'default_controller_name' => "crm",
 
         /*'simulate_sms_to_mobile' => "0598988330",*/
 
         'notify_customer' => array(
-                                "new_request" => array("sms"=>['send'=>true, 'store' => 'workflow', 'event_id'=>2], "email" => false, "web" => false, "whatsup" => false),
-        
-                                ),
+                "new_request" => array("sms" => ['send' => true, 'store' => 'workflow', 'event_id' => 2], "email" => false, "web" => false, "whatsup" => false),
 
-        'notify_supervisor' => array("new_request" => array("sms"=>true, "email" => true, "web" => false, "whatsup" => false),
-        
-                        ),
+        ),
+
+        'notify_supervisor' => array(
+                "new_request" => array("sms" => true, "email" => true, "web" => false, "whatsup" => false),
+
+        ),
 
         'notify_employee' => array(
-                        "new_request" => array("sms"=>false, "email" => false, "web" => false, "whatsup" => false),
-                        "daily_waiting_requests" => array("sms"=>false, "email" => ['send'=>true, 'store' => 'workflow', 'event_id'=>1], "web" => false, "whatsup" => false),
-                ),
+                "new_request" => array("sms" => false, "email" => false, "web" => false, "whatsup" => false),
+                "daily_waiting_requests" => array("sms" => false, "email" => ['send' => true, 'store' => 'workflow', 'event_id' => 1], "web" => false, "whatsup" => false),
+        ),
 
 
         'general_company_id' => 1,
@@ -53,11 +54,10 @@ $config_arr = array(
 
         'MAX_ROW-request-not-admin' => 200,
 
-        'default_customer_type' =>2,
+        'default_customer_type' => 2,
 
         'LOGO_APP_HEIGHT' => 66,
 
         'register_file' => "customer_register",
 
-        );
-
+);
