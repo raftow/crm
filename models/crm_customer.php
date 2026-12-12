@@ -83,6 +83,15 @@ class CrmCustomer extends CrmObject implements AfwFrontEndUser
                 } else return null;
         }
 
+        public function select_visibilite_horizontale($dropdown = false)
+        {
+                // VH for branch
+                $orgunitIdCond = Orgunit::getCurrentOrgunitIdCond("me.customer_orgunit_id");
+                $this->where($orgunitIdCond);
+                $selects = [];
+                $this->select_visibilite_horizontale_default($dropdown, $selects);
+        }
+
         public static function loadByMobileAndFirstName($mobile, $first_name_ar)
         {
                 $obj = new CrmCustomer();
