@@ -631,7 +631,7 @@ class Request extends CrmObject
 
 
         "gs005" => array(
-            "STATS_WHERE" => "active = 'Y' and employee_id> 0 and status_id not in (5,6,7,8,9,1,101,102,2,3,301) and request_date >= [date_limit_late]", //  
+            "STATS_WHERE" => "active = 'Y' and employee_id> 0 and status_id not in (5,6,7,8,9,1,101,102,2,3,301) and is_late = 'Y'", //  
             // 'SFILTER' => ['request_date' => true],
             "DISABLE-VH" => true,
             "FOOTER_TITLES" => true,
