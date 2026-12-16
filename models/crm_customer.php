@@ -77,7 +77,8 @@ class CrmCustomer extends CrmObject implements AfwFrontEndUser
         public static function loadById($id)
         {
                 $obj = new CrmCustomer();
-                $obj->select_visibilite_horizontale();
+                // $obj->select_visibilite_horizontale(); we should remove because it cause in front 
+                // a customer of X company can go to web site of Y company
                 if ($obj->load($id)) {
                         return $obj;
                 } else return null;
